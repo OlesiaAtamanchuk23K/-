@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  collections   UserCollection[]
+  addedMedia    MediaItem[]      @relation("AddedBy")
+  
+  @@map("users")
+}
+
+model UserCollection {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  mediaId   String   @map("media_id")
+  addedAt   DateTime @default(now())
+  
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  media     MediaItem @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, mediaId])
+  @@map("user_collections")
+}
+
+model MediaItem {
+  id          String   @id @default(cuid())
+  title       String
+  type        String
+  year        Int?
+  rating      Float?   @default(0.0)
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  authorId    String?  @map("author_id")
+  author      Author?  @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  genreId     String?  @map("genre_id")
+  genre       Genre?   @relation(fields: [genreId], references: [id], onDelete: SetNull)
+  
+  pages       Int?
+  duration    Int?
+  format      String?
+  
+  addedById   String?  @map("added_by_id")
+  addedBy     User?    @relation(fields: [addedById], references: [id], name: "AddedBy")
+  
+  userCollections UserCollection[]
+
+  @@map("media_items")
+}
+
+model Author {
+  id          String      @id @default(cuid())
+  name        String
+  biography   String?
+  birthYear   Int?        @map("birth_year")
+  nationality String?
+  mediaItems  MediaItem[]
+
+  @@map("authors")
+}
+
+model Genre {
+  id          String      @id @default(cuid())
+  name        String      @unique
+  description String?
+  mediaItems  MediaItem[]
+
+  @@map("genres")
+}

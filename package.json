@@ -1,0 +1,94 @@
+{
+  "name": "media-organizer",
+  "version": "2.0.0",
+  "description": "Медиа органайзер для книг, фильмов и музыки с личными коллекциями пользователей",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "watch": "tsx watch src/main.ts",
+    
+    "prisma:generate": "npx prisma generate",
+    "prisma:migrate": "npx prisma migrate dev",
+    "prisma:migrate:prod": "npx prisma migrate deploy",
+    "prisma:studio": "npx prisma studio",
+    "prisma:reset": "npx prisma migrate reset --force",
+    "prisma:reset:hard": "npx prisma migrate reset --force && npx prisma generate && npx prisma migrate dev --name init",
+    
+    "seed:small": "tsx src/seed-small.ts",
+    "seed:medium": "tsx src/seed-medium.ts",
+    "seed:large": "tsx src/seed-large.ts",
+    "load:real-data": "tsx src/load-real-data.ts",
+    
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "echo \"Linting not configured\"",
+    "format": "echo \"Formatting not configured\"",
+    
+    "setup": "npm install && npx prisma generate && npm run load:real-data",
+    "setup:dev": "npm install && npx prisma generate && npm run seed:small",
+    "setup:full": "npm install && npx prisma generate && npm run load:real-data && npm run dev",
+    
+    "clean": "rmdir /s /q dist 2>nul && rmdir /s /q node_modules 2>nul",
+    "clean:db": "del prisma\\dev.db 2>nul && rmdir /s /q prisma\\migrations 2>nul",
+    "reinstall": "npm run clean && npm install",
+    
+    "backup": "copy prisma\\dev.db prisma\\backup_%DATE%.db",
+    "restore": "copy prisma\\backup_*.db prisma\\dev.db",
+    
+    "help": "echo Доступные команды: && echo   npm run dev - запустить приложение && echo   npm run load:real-data - загрузить реальные данные && echo   npm run prisma:studio - открыть базу данных && echo   npm run prisma:reset - сбросить базу данных"
+  },
+  "keywords": [
+    "media",
+    "organizer",
+    "books",
+    "movies",
+    "music",
+    "collection",
+    "database",
+    "prisma",
+    "typescript",
+    "cli"
+  ],
+  "author": "Media Organizer Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/media-organizer"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/media-organizer/issues"
+  },
+  "homepage": "https://github.com/yourusername/media-organizer#readme",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^8.4.1",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^25.0.1",
+    "@types/pg": "^8.16.0",
+    "prisma": "^6.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.1.0",
+    "@prisma/client": "^6.0.0",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^17.2.3",
+    "pg": "^8.16.3",
+    "ts-node": "^10.9.2"
+  },
+  "files": [
+    "dist",
+    "src",
+    "prisma",
+    ".env.example"
+  ],
+  "volta": {
+    "node": "20.11.0",
+    "npm": "10.2.4"
+  }
+}
